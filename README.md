@@ -3,6 +3,10 @@
 Installationsskript für Nextcloud (LinuxServer.io) mit PostgreSQL 18 und
 Redis 8 per Docker Compose.
 
+#################################################################
+Bisher ohne Domain und nur für die interne Verwendeung angedacht.
+#################################################################
+
 ## Voraussetzungen
 
 - Raspberry Pi 4 oder 5 mit Raspberry Pi OS Trixie Lite (64 Bit)
