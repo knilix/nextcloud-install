@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # =============================================================================
 #
-# Maintainer: @knilix (https://github.com/knilix)
+#  Maintainer: @knilix (https://github.com/knilix)
 #
 #  Nextcloud-Installation für Raspberry Pi 4/5 (Raspberry Pi OS Trixie, 64 Bit)
 #  Nextcloud (LinuxServer.io) + PostgreSQL 18 + Redis 8 per Docker Compose
