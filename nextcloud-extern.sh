@@ -18,7 +18,7 @@ readonly STATE_FILE="$STACK_DIR/extern.state"
 readonly NPM_FILE="$STACK_DIR/npm-advanced.conf"
 readonly TITLE="Nextcloud: Zugriff von außen"
 
-PROXY_IP="" DOMAIN="" PI_IP="" ENABLE_TOTP=""
+PROXY_IP="" DOMAIN="" PI_IP=""
 
 info()  { printf '\n\033[1;34m==>\033[0m %s\n' "$*"; }
 warn()  { printf '\033[1;33mHinweis:\033[0m %s\n' "$*"; }
@@ -141,11 +141,7 @@ ask_values() {
         msg "Bitte nur den Domainnamen eingeben, ohne Port und Pfad.\n(Umlaut-Domains in der Schreibweise xn--...)"
     done
 
-    if confirm "Zwei-Faktor-Anmeldung (TOTP) aktivieren?\n\nEmpfohlen bei Zugriff von außen. Jeder Benutzer richtet sie danach selbst ein. Niemand wird dazu gezwungen."; then
-        ENABLE_TOTP=1
-    fi
-
-    confirm "So übernehmen?\n\nProxy-IP:  $PROXY_IP\nDomain:    $DOMAIN\nTOTP:      ${ENABLE_TOTP:+ja}${ENABLE_TOTP:-nein}" || abort
+    confirm "So übernehmen?\n\nProxy-IP:  $PROXY_IP\nDomain:    $DOMAIN" || abort
 }
 
 # Merkt sich den Stand vor der ersten Änderung, damit --undo möglich ist
@@ -201,12 +197,6 @@ apply_config() {
     occ config:system:set overwriteprotocol --value=https
     occ config:system:set overwrite.cli.url --value="https://$DOMAIN"
     # 'overwritehost' bleibt bewusst leer: so geht der Zugriff über die IP weiter
-
-    if [[ -n $ENABLE_TOTP ]]; then
-        info "Aktiviere die Zwei-Faktor-Anmeldung"
-        occ app:enable twofactor_totp \
-            || warn "TOTP ließ sich nicht aktivieren. Bitte unter 'Apps' nachholen."
-    fi
 }
 
 write_npm_file() {
@@ -252,7 +242,7 @@ show_result() {
 
 undo() {
     [[ -f $STATE_FILE ]] || die "Es gibt nichts zurückzunehmen ($STATE_FILE fehlt)."
-    confirm "Zugriff über $(state_get DOMAIN) zurücknehmen?\n\nDie Zwei-Faktor-Anmeldung bleibt aktiv." || abort
+    confirm "Zugriff über $(state_get DOMAIN) zurücknehmen?" || abort
     backup_config
     info "Setze die Einstellungen zurück"
     [[ $(state_get ADDED_DOMAIN) != 1 ]] || list_remove trusted_domains "$(state_get DOMAIN)"
