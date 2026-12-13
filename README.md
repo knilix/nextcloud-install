@@ -1,5 +1,14 @@
-## Teil 1 - Nextcloud-Installation für den Raspberry Pi
-# (nextcloud-install.sh)
+## Teil 1 – Nextcloud-Installation für den Raspberry Pi
+
+(nextcloud-install.sh)
+
+Die Installationsanleitung wurde primär für den Raspberry Pi erstellt.
+Die Funktion wurde zusätzlich in einem x64-Proxmox-LXC und einer x64-Proxmox-VM getestet.
+
+Hinweis: Der Betrieb von Docker innerhalb eines Proxmox-LXC-Containers ist möglich,
+wird jedoch aufgrund möglicher Einschränkungen und zusätzlicher Komplexität nicht uneingeschränkt empfohlen.
+Für einen regulären Docker-Betrieb ist eine dedizierte VM die empfehlenswertere Variante.
+
 
 Installationsskript für Nextcloud (LinuxServer.io) mit PostgreSQL 18 und
 Redis 8 per Docker Compose.
