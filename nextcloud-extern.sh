@@ -201,15 +201,32 @@ apply_config() {
 
 write_npm_file() {
     cat > "$NPM_FILE" <<'EOF'
-proxy_hide_header Upgrade;
-client_max_body_size 0;
+# Nextcloud WebDAV / CalDAV Redirects
+location = /.well-known/carddav {
+    return 301 $scheme://$host/remote.php/dav;
+}
+location = /.well-known/caldav {
+    return 301 $scheme://$host/remote.php/dav;
+}
+location = /.well-known/webfinger {
+    return 301 $scheme://$host/index.php/.well-known/webfinger;
+}
+location = /.well-known/nodeinfo {
+    return 301 $scheme://$host/index.php/.well-known/nodeinfo;
+}
+
+# Upload & Timeout Tuning
+client_max_body_size 100G;
 client_body_timeout 3600s;
-proxy_request_buffering off;
 proxy_read_timeout 3600s;
 proxy_send_timeout 3600s;
 
-location = /.well-known/carddav { return 301 https://$host/remote.php/dav; }
-location = /.well-known/caldav  { return 301 https://$host/remote.php/dav; }
+# Direktes Streaming zum Backend
+proxy_buffering off;
+proxy_request_buffering off;
+
+# Verhindert Verbindungsabbrueche auf Apple-Geraeten
+proxy_hide_header Upgrade;
 EOF
 }
 
@@ -222,7 +239,8 @@ show_result() {
     printf '    Scheme:                https\n'
     printf '    Forward Hostname / IP: %s\n' "$PI_IP"
     printf '    Forward Port:          443\n'
-    printf '    Block Common Exploits: aus\n\n'
+    printf '    Block Common Exploits: an (bei Fehler 403 abschalten)\n'
+    printf '    Websockets Support:    an\n\n'
     printf '  Reiter "SSL"\n'
     printf '    Neues Zertifikat von Let'\''s Encrypt anfordern\n'
     printf '    Force SSL:             an\n'
