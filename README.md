@@ -1,4 +1,5 @@
-# Nextcloud-Installation für den Raspberry Pi
+## Teil 1 - Nextcloud-Installation für den Raspberry Pi
+# (nextcloud-install.sh)
 
 Installationsskript für Nextcloud (LinuxServer.io) mit PostgreSQL 18 und
 Redis 8 per Docker Compose.
@@ -50,3 +51,40 @@ anlegen. Den Admin nur zur Verwaltung verwenden.
 ## Wichtig
 - Für eine Sicherung werden alle vier Verzeichnisse benötigt.
 - Nutzung auf eigene Verantwortung.
+
+
+
+
+## Teil 2: Zugriff von außen
+# (nextcloud-extern.sh)
+
+### Voraussetzungen
+
+- Teil 1 ist installiert
+- Nginx Proxy Manager ist eingerichtet und läuft auf einem anderen Gerät
+- eine Domain, die auf den Internetanschluss zeigt (ggf. per DynDNS)
+- der Router leitet Port 80 und 443 nur an den Nginx Proxy Manager weiter
+- eine öffentliche IPv4-Adresse (bei DS-Lite reicht die Portfreigabe nicht)
+
+### Einrichtung
+
+```bash
+wget https://raw.githubusercontent.com/knilix/nextcloud-install/main/nextcloud-extern.sh
+sudo bash nextcloud-extern.sh
+```
+
+Abgefragt werden die IP des Nginx Proxy Managers und die Domain. Am Ende
+zeigt das Skript die Werte, die im Nginx Proxy Manager einzutragen sind.
+
+### Rückgängig machen
+
+```bash
+sudo bash nextcloud-extern.sh --undo
+```
+
+### Zwei-Faktor-Anmeldung (optional)
+
+Das Skript richtet keine Zwei-Faktor-Anmeldung ein. Wer sie nutzen möchte,
+kann sie selbst in den persönlichen Einstellungen unter **Sicherheit**
+einrichten. Wird sie dort nicht angeboten, muss der Admin unter **Apps**
+zuerst „Two-Factor TOTP Provider“ aktivieren. Backup-Codes nicht vergessen.
