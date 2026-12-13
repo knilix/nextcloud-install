@@ -14,6 +14,7 @@ set -Eeuo pipefail
 
 readonly STACK_DIR="/opt/dockervolumes/nextcloud"
 readonly CONFIG_PHP="/var/lib/NextcloudConfig/www/nextcloud/config/config.php"
+readonly NGINX_DIR="/var/lib/NextcloudConfig/nginx"
 readonly STATE_FILE="$STACK_DIR/extern.state"
 readonly NPM_FILE="$STACK_DIR/npm-advanced.conf"
 readonly TITLE="Nextcloud: Zugriff von außen"
@@ -199,6 +200,19 @@ apply_config() {
     # 'overwritehost' bleibt bewusst leer: so geht der Zugriff über die IP weiter
 }
 
+# Das Image sendet HSTS selbst. Die Zeile aus Teil 1 wäre ein zweiter Header,
+# das verschlechtert die Bewertung bei SSL Labs.
+fix_hsts() {
+    local conf="$NGINX_DIR/site-confs/default.conf"
+    local ssl="$NGINX_DIR/ssl.conf"
+    local pattern='^[[:space:]]*add_header[[:space:]]+Strict-Transport-Security'
+    [[ -f $conf && -f $ssl ]] || return 0
+    grep -qE "$pattern" "$ssl" && grep -qE "$pattern" "$conf" || return 0
+    info "Entferne den doppelten HSTS-Header und starte Nextcloud neu"
+    sed -i -E "/$pattern/d" "$conf"
+    docker restart nextcloud >/dev/null
+}
+
 write_npm_file() {
     cat > "$NPM_FILE" <<'EOF'
 # Nextcloud WebDAV / CalDAV Redirects
@@ -290,6 +304,7 @@ main() {
     backup_config
     save_state
     apply_config
+    fix_hsts
     write_npm_file
     show_result
 }
