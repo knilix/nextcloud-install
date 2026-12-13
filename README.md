@@ -65,7 +65,7 @@ anlegen. Den Admin nur zur Verwaltung verwenden.
 #
 #
 ## Teil 2: Zugriff von außen
-# (nextcloud-extern.sh)
+(nextcloud-extern.sh)
 
 ### Voraussetzungen
 
