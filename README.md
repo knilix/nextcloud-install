@@ -51,10 +51,10 @@ anlegen. Den Admin nur zur Verwaltung verwenden.
 ## Wichtig
 - Für eine Sicherung werden alle vier Verzeichnisse benötigt.
 - Nutzung auf eigene Verantwortung.
-
-
-
-
+#
+#
+#
+#
 ## Teil 2: Zugriff von außen
 # (nextcloud-extern.sh)
 
